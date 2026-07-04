@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Câu Đố Siêu Cấp - Bản Hoàn Hảo</title>
+    <style>
+        body { margin: 0; background: #111; color: #fff; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        #box { background: #222; border: 4px solid red; border-radius: 10px; padding: 25px; width: 480px; text-align: center; box-shadow: 0 0 15px rgba(255,0,0,0.3); }
+        .q { font-size: 20px; font-weight: bold; min-height: 90px; margin-bottom: 20px; color: #fff; display: flex; align-items: center; justify-content: center; line-height: 1.4; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn { display: block; background: #333; color: #fff; border: 2px solid #555; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 6px; text-decoration: none; cursor: pointer; text-align: center; }
+        .btn:hover { background: #00ccff; color: #000; border-color: #00ccff; }
+        .troll { background: rgba(0,0,0,0.95); border: 2px solid #ffcc00; color: #ffcc00; border-radius: 8px; padding: 15px; font-size: 16px; font-weight: bold; margin-bottom: 15px; line-height: 1.5; text-align: left; }
+        .cr7-troll { background: rgba(0,0,0,0.95); border: 2px solid #e74c3c; color: #e74c3c; border-radius: 8px; padding: 15px; font-size: 24px; font-weight: bold; margin-bottom: 15px; text-align: center; }
+        
+        /* Cơ chế ẩn hiện các trang câu hỏi bằng CSS Target chống đơ tuyệt đối */
+        .page { display: none; }
+        #c1, .page:target { display: block; }
+        .page:target ~ #c1 { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="box">
+        <!-- CÂU 1 -->
+        <div id="c1" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 1 / 20 <span style="color:#2ecc71; margin-left:10px;">+2 GIÂY TÍNH TOÁN!</span></h3>
+            <div class="q">Câu 1: 5 + 7 = ?</div>
+            <div class="grid">
+                <a href="#c2" class="btn">12</a>
+                <a href="#lose" class="btn">10</a>
+                <a href="#lose" class="btn">14</a>
+                <a href="#lose" class="btn">9</a>
+            </div>
+        </div>
+
+        <!-- CÂU 2 -->
+        <div id="c2" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 2 / 20</h3>
+            <div class="q">Câu 2: Bạn nhặt được 5tr và bạn sẽ làm gì?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">tạm thời bỏ túi</a>
+                <a href="#lose" class="btn">đi qua</a>
+                <a href="#c3" class="btn">từ thiện</a>
+                <a href="#lose" class="btn">tìm người trả lại</a>
+            </div>
+        </div>
+
+        <!-- CÂU 3 -->
+        <div id="c3" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 3 / 20 <span style="color:#2ecc71; margin-left:10px;">+2 GIÂY TÍNH TOÁN!</span></h3>
+            <div class="q">Câu 3: 15 - 6 = ?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">8</a>
+                <a href="#c4" class="btn">9</a>
+                <a href="#lose" class="btn">11</a>
+                <a href="#lose" class="btn">7</a>
+            </div>
+        </div>
+
+        <!-- CÂU 4 -->
+        <div id="c4" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 4 / 20 <span style="color:#2ecc71; margin-left:10px;">+2 GIÂY TÍNH TOÁN!</span></h3>
+            <div class="q">Câu 4: 8 + 9 = ?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">15</a>
+                <a href="#lose" class="btn">16</a>
+                <a href="#c5" class="btn">17</a>
+                <a href="#lose" class="btn">18</a>
+            </div>
+        </div>
+
+        <!-- CÂU 5 -->
+        <div id="c5" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 5 / 20 <span style="color:#2ecc71; margin-left:10px;">+2 GIÂY TÍNH TOÁN!</span></h3>
+            <div class="q">Câu 5: 12 - 4 = ?</div>
+            <div class="grid">
+                <a href="#c6" class="btn">8</a>
+                <a href="#lose" class="btn">7</a>
+                <a href="#lose" class="btn">9</a>
+                <a href="#lose" class="btn">6</a>
+            </div>
+        </div>
+
+        <!-- CÂU 6 (CÂU TROLL CỦA HUY) -->
+        <div id="c6" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 6 / 20</h3>
+            <div class="q">Câu 6: Trong những người dưới đây ai chơi game hay hơn?</div>
+            <div class="grid">
+                <a href="#c7" class="btn">huy</a>
+                <a href="#troll1" class="btn">My</a>
+                <a href="#troll1" class="btn">Thư</a>
+                <a href="#troll1" class="btn">ko ai cả</a>
+            </div>
+        </div>
+
+        <!-- MÀN HÌNH TROLL NHÂN TỪ CÂU 6 -->
+        <div id="troll1" class="page">
+            <h3 style="color:#ffcc00; margin:0;">THƯƠNG TÌNH: ĐƯỢC ĐI TIẾP</h3>
+            <div class="troll">Đáp án bạn chọn đã sai nhưng vì lòng nhân từ của ng làm game thương tình nên mới cho qua á, chúc bạn sống dai.</div>
+            <a href="#c7" class="btn" style="background:#ffcc00; color:#000;">Bấm vào đây để tiếp tục</a>
+        </div>
+
+        <!-- CÂU 7 -->
+        <div id="c7" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 7 / 20</h3>
+            <div class="q">Câu 7: Tên một người vừa thơm vừa thúi có chữ cái đầu là M nghe là ai cũng muốn nếm?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">my</a>
+                <a href="#c8" class="btn">mắm</a>
+                <a href="#lose" class="btn">mẹt</a>
+                <a href="#lose" class="btn">mía</a>
+            </div>
+        </div>
+
+        <!-- CÂU 8 -->
+        <div id="c8" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 8 / 20</h3>
+            <div class="q">Câu 8: Bạn nay đi làm có vui ko?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">ko vui</a>
+                <a href="#c9" class="btn">rất vui</a>
+                <a href="#lose" class="btn">chán</a>
+                <a href="#lose" class="btn">mệt</a>
+            </div>
+        </div>
+
+        <!-- CÂU 9 -->
+        <div id="c9" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 9 / 20</h3>
+            <div class="q">Câu 9: Cái gì càng lau càng bẩn?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">Cái bàn</a>
+                <a href="#lose" class="btn">Sàn nhà</a>
+                <a href="#lose" class="btn">Cái gương</a>
+                <a href="#c10" class="btn">Khăn lau</a>
+            </div>
+        </div>
+
+        <!-- CÂU 10 -->
+        <div id="c10" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 10 / 20 <span style="color:#2ecc71; margin-left:10px;">+2 GIÂY TRỢ GIÚP!</span></h3>
+            <div class="q">Câu 10: Cái gì có cổ nhưng không có đầu?</div>
+            <div class="grid">
+                <a href="#c11" class="btn">Cái áo</a>
+                <a href="#lose" class="btn">Con rắn</a>
+                <a href="#lose" class="btn">Cái chai</a>
+                <a href="#lose" class="btn">Cái quạt</a>
+            </div>
+        </div>
+
+        <!-- CÂU 11 -->
+        <div id="c11" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 11 / 20</h3>
+            <div class="q">Câu 11: Tháng nào trong năm có 28 ngày?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">Tháng 2</a>
+                <a href="#c12" class="btn">Tháng nào cũng có</a>
+                <a href="#lose" class="btn">Tháng nhuận</a>
+                <a href="#lose" class="btn">Không tháng nào</a>
+            </div>
+        </div>
+
+        <!-- CÂU 12 -->
+        <div id="c12" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 12 / 20</h3>
+            <div class="q">Câu 12: Cái gì chặt không đứt, bẻ không gãy?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">Thỏi sắt</a>
+                <a href="#lose" class="btn">Sợi dây</a>
+                <a href="#c13" class="btn">Nước</a>
+                <a href="#lose" class="btn">Cây tre</a>
+            </div>
+        </div>
+
+        <!-- CÂU 13 -->
+        <div id="c13" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 13 / 20</h3>
+            <div class="q">Câu 13: Cây gì không có lá, không có cành, chỉ có một quả?</div>
+            <div class="grid">
+                <a href="#c14" class="btn">Cây cột đèn</a>
+                <a href="#lose" class="btn">Cây mía</a>
+                <a href="#lose" class="btn">Cây chuối</a>
+                <a href="#lose" class="btn">Cây ngô</a>
+            </div>
+        </div>
+
+        <!-- CÂU 14 -->
+        <div id="c14" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 14 / 20</h3>
+            <div class="q">Câu 14: Lịch nào dài nhất trong các loại lịch?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">Lịch vạn niên</a>
+                <a href="#c15" class="btn">Lịch sử</a>
+                <a href="#lose" class="btn">Lịch treo tường</a>
+                <a href="#lose" class="btn">Lịch mặt trăng</a>
+            </div>
+        </div>
+
+        <!-- CÂU 15 -->
+        <div id="c15" class="page">
+            <h3 style="color:#00ccff; margin:0;">CÂU: 15 / 20</h3>
+            <div class="q">Câu 15: Con gì đầu dê mình ốc?</div>
+            <div class="grid">
+                <a href="#lose" class="btn">Con quái vật</a>
+                <a href="#lose" class="btn">Con sên</a>
+                <a href="#c16" class="btn">Con dốc</a>
+                <a href="#lose" class="btn">Con mực</a>
+            </div>
+          </div>
+         <!-- CÂU 16 --> <div id="c16" class="page"><h3 style="color:#00ccff; margin:0;">CÂU: 16 / 20</h3><div class="q">Câu 16: Ai là GOAT của bóng đá?</div><div class="grid"><a href="#c17" class="btn">M10</a><a href="javascript:void(0)" onclick="alert('Sai rồi nhưng đi tiếp nè!'); window.location.href='#c17';" class="btn">CR7</a><a href="javascript:void(0)" onclick="alert('Chưa đúng đâu nha!'); window.location.href='#c17';" class="btn">M3P</a><a href="javascript:void(0)" onclick="alert('Nghĩ kỹ lại xem nào!'); window.location.href='#c17';" class="btn">Không ai cả</a></div></div>
+
+     <!-- CÂU 17 (MÀN HÌNH TRI ÂN) -->
+        <div id="c17" class="page" style="text-align: center; padding: 20px;">
+            <h3 style="color:#00ccff; margin-bottom: 20px;">KẾT THÚC TRÒ CHƠI</h3>
+            
+            <div class="q" style="font-size: 18px; line-height: 1.6; max-width: 500px; margin: 0 auto; color: #ffffff;">
+                Cảm ơn đã trả hết đáp án, nhìn là bt sai nhiều lắm ròi nhưng bạn ko từ bỏ, bạn 10đ, cảm ơn đã bỏ thời gian để chơi trò chơi vô bổ này.
+            </div>
+            
+            <!-- Bạn có thể thêm một nút để họ bấm quay lại từ đầu nếu muốn -->
+            <div style="margin-top: 30px;">
+                <a href="#c1" class="btn" style="display: inline-block; text-decoration: none;">Chơi lại từ đầu</a>
+            </div>
+        </div>
